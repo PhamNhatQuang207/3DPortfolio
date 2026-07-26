@@ -16,21 +16,21 @@ interface ProjectData {
 const PROJECTS: ProjectData[] = [
   {
     num: '01',
-    category: 'Internship',
-    name: 'BIC Insurance',
-    href: '#',
-    col1Img1: '/img/slideshow/products.png',
-    col1Img2: '/img/slideshow/auth.png',
-    col2Img: '/img/slideshow/admin.png',
+    category: 'Personal',
+    name: 'Cat on a Desk',
+    href: 'https://catonthedesk.vercel.app',
+    col1Img1: '/img/catgame/home.png',
+    col1Img2: '/img/catgame/mobileGame.png',
+    col2Img: '/img/catgame/desktopGame.png',
   },
   {
     num: '02',
     category: 'Personal',
     name: 'FitTrack App',
-    href: 'https://gym-tracking-123.vercel.app',
-    col1Img1: '/img/fittrack/Home.png',
-    col1Img2: '/img/fittrack/WeeklyPlan.png',
-    col2Img: '/img/fittrack/ProgressTracking1.png',
+    href: 'https://fittrack.io.vn',
+    col1Img1: '/img/fittrack/dashboard.png',
+    col1Img2: '/img/fittrack/weekplan.png',
+    col2Img: '/img/fittrack/progress.png',
   },
 ];
 
@@ -49,14 +49,17 @@ function ProjectCard({
     offset: ['start end', 'start start'],
   });
 
-  const targetScale = 1 - (totalCards - 1 - index) * 0.03;
+  const targetScale = 1 - (totalCards - 1 - index) * 0.04;
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
 
   return (
-    <div ref={containerRef} className="h-[85vh]" style={{ top: `${index * 28}px` }}>
+    <div ref={containerRef} className="relative min-h-[75vh] mb-12 sm:mb-16 md:mb-20">
       <motion.div
-        className="sticky top-24 md:top-32 rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 origin-top"
-        style={{ scale }}
+        className="sticky rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8 origin-top shadow-2xl"
+        style={{
+          scale,
+          top: `calc(5rem + ${index * 60}px)`,
+        }}
       >
         {/* Top row */}
         <div className="flex items-start justify-between mb-4 sm:mb-6 md:mb-8 flex-wrap gap-4">
