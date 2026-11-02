@@ -47,7 +47,7 @@ export default function ContactSection() {
             <span>GitHub</span>
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/pham-nhat-quang-58b04817a"
             {...attentionHandlers}
             aria-label="LinkedIn (opens in a new tab)"
             target="_blank"
