@@ -9,7 +9,7 @@ export default function App() {
   return (
     // reducedMotion="user": FadeIn slides become plain fades when the OS asks for less motion
     <MotionConfig reducedMotion="user">
-      <main className="bg-[#0C0C0C] font-kanit" style={{ overflowX: 'clip' }}>
+      <main className="bg-ink" style={{ overflowX: 'clip' }}>
         <HeroSection />
         <AboutSection />
         <ServicesSection />

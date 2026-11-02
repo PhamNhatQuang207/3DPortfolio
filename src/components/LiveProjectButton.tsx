@@ -5,9 +5,9 @@ export default function LiveProjectButton({ href = '#', name }: { href?: string;
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${name} live site (opens in a new tab)`}
-      className="inline-block rounded-full border-2 border-[#D7E2EA] px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 active:bg-[#D7E2EA]/20 cursor-pointer"
+      className="inline-block whitespace-nowrap rounded-full border-2 border-eggshell/80 px-7 py-3 sm:px-9 sm:py-3.5 text-sm sm:text-base font-medium text-eggshell transition-colors duration-200 hover:bg-eggshell/10 active:bg-eggshell/20 cursor-pointer"
     >
-      Live Project
+      Open live site
     </a>
   );
 }

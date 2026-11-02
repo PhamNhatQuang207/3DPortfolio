@@ -1,9 +1,49 @@
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import FadeIn from './FadeIn';
 import ContactButton from './ContactButton';
-import Magnet from './Magnet';
 import Avatar3D from './Avatar3D';
 
+// "Xin chào" turns into "Hello" on hover (mouse) or tap (touch); screen readers always get the full greeting
+function Greeting() {
+  const [english, setEnglish] = useState(false);
+  const word = english ? 'Hello' : 'Xin chào';
+
+  return (
+    <h1
+      className="display text-center whitespace-nowrap text-eggshell select-none text-[19vw] sm:text-[17vw] lg:text-[15vw] mt-4 sm:mt-2 md:-mt-2"
+    >
+      <span className="sr-only">
+        <span lang="vi">Xin chào</span>, I&apos;m Quang
+      </span>
+      {/* Hover target is the word itself, not the full-width heading */}
+      <span
+        className="inline-block"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setEnglish(true)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && setEnglish(false)}
+        onPointerDown={(e) => e.pointerType !== 'mouse' && setEnglish((v) => !v)}
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={word}
+            aria-hidden="true"
+            className="inline-block"
+            initial={{ opacity: 0, y: '0.08em' }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: '-0.08em' }}
+            transition={{ duration: 0.18 }}
+          >
+            {word}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </h1>
+  );
+}
+
 export default function HeroSection() {
+  const slotRef = useRef<HTMLDivElement>(null);
+
   return (
     <section className="h-screen flex flex-col" style={{ overflowX: 'clip' }}>
       {/* Navbar */}
@@ -14,7 +54,7 @@ export default function HeroSection() {
               <a
                 key={label}
                 href={`#${label.toLowerCase()}`}
-                className="py-2 text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
+                className="py-2 text-eggshell font-medium text-sm md:text-lg lg:text-[1.3rem] transition-opacity duration-200 hover:opacity-70"
               >
                 {label}
               </a>
@@ -25,35 +65,26 @@ export default function HeroSection() {
 
       {/* Main hero area */}
       <div className="flex-1 flex flex-col justify-between relative">
-        {/* Hero heading */}
         <FadeIn delay={0.15} y={40} className="overflow-hidden">
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[10vw] sm:text-[11vw] md:text-[12vw] lg:text-[13vw] mt-6 sm:mt-4 md:-mt-5 text-center">
-            Hi, i&apos;m quang
-          </h1>
+          <Greeting />
         </FadeIn>
 
-        {/* Portrait (centered horizontally, anchored to bottom on desktop) */}
-        <div className="absolute left-1/2 -translate-x-1/2 z-10 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 w-[320px] sm:w-[400px] md:w-[480px] lg:w-[560px] pointer-events-auto">
-          <FadeIn delay={0.6} y={30}>
-            <Magnet
-              padding={150}
-              strength={3}
-              activeTransition="transform 0.3s ease-out"
-              inactiveTransition="transform 0.6s ease-in-out"
-            >
-              <Avatar3D />
-            </Magnet>
-          </FadeIn>
-        </div>
+        {/* Empty box the avatar overlay tracks (centered on mobile, anchored to bottom on desktop) */}
+        <div
+          ref={slotRef}
+          aria-hidden="true"
+          className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 w-[320px] sm:w-[400px] md:w-[480px] lg:w-[560px] aspect-square pointer-events-none"
+        />
+        <Avatar3D slotRef={slotRef} />
 
         {/* Bottom bar */}
-        <div className="flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 relative z-20">
+        <div className="flex justify-between items-end gap-6 pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 relative z-20">
           <FadeIn delay={0.35} y={20}>
             <p
-              className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
-              style={{ fontSize: 'clamp(0.875rem, 1.4vw, 1.5rem)' }}
+              className="text-eggshell font-light leading-snug max-w-[170px] sm:max-w-[230px] md:max-w-[280px]"
+              style={{ fontSize: 'clamp(0.875rem, 1.3vw, 1.4rem)' }}
             >
-              a software engineer driven by crafting elegant and impactful applications
+              I&apos;m Quang, a software engineer who builds reliable, well-crafted web apps.
             </p>
           </FadeIn>
 
