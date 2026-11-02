@@ -7,14 +7,14 @@ export default function HeroSection() {
   return (
     <section className="h-screen flex flex-col" style={{ overflowX: 'clip' }}>
       {/* Navbar */}
-      <nav>
+      <nav aria-label="Primary">
         <FadeIn delay={0} y={-20}>
           <div className="flex justify-between px-6 md:px-10 pt-6 md:pt-8">
-            {['About', 'Skills', 'Projects', 'Contact'].map((label) => (
+            {['About', 'Services', 'Projects', 'Contact'].map((label) => (
               <a
                 key={label}
                 href={`#${label.toLowerCase()}`}
-                className="text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
+                className="py-2 text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem] transition-opacity duration-200 hover:opacity-70"
               >
                 {label}
               </a>
@@ -51,7 +51,7 @@ export default function HeroSection() {
           <FadeIn delay={0.35} y={20}>
             <p
               className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
-              style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+              style={{ fontSize: 'clamp(0.875rem, 1.4vw, 1.5rem)' }}
             >
               a software engineer driven by crafting elegant and impactful applications
             </p>

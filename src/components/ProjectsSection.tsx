@@ -19,18 +19,18 @@ const PROJECTS: ProjectData[] = [
     category: 'Personal',
     name: 'Cat on a Desk',
     href: 'https://catonthedesk.vercel.app',
-    col1Img1: '/img/catgame/home.png',
-    col1Img2: '/img/catgame/mobileGame.png',
-    col2Img: '/img/catgame/desktopGame.png',
+    col1Img1: '/img/catgame/home.webp',
+    col1Img2: '/img/catgame/mobileGame.webp',
+    col2Img: '/img/catgame/desktopGame.webp',
   },
   {
     num: '02',
     category: 'Personal',
     name: 'FitTrack App',
     href: 'https://fittrack.io.vn',
-    col1Img1: '/img/fittrack/dashboard.png',
-    col1Img2: '/img/fittrack/weekplan.png',
-    col2Img: '/img/fittrack/progress.png',
+    col1Img1: '/img/fittrack/dashboard.webp',
+    col1Img2: '/img/fittrack/weekplan.webp',
+    col2Img: '/img/fittrack/progress.webp',
   },
 ];
 
@@ -65,6 +65,7 @@ function ProjectCard({
         <div className="flex items-start justify-between mb-4 sm:mb-6 md:mb-8 flex-wrap gap-4">
           <div className="flex items-center gap-4 sm:gap-6 md:gap-10 flex-wrap">
             <span
+              aria-hidden="true"
               className="font-black text-[#D7E2EA] leading-none"
               style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
             >
@@ -76,15 +77,15 @@ function ProjectCard({
               >
                 {project.category}
               </span>
-              <span
-                className="block font-medium text-[#D7E2EA] uppercase"
+              <h3
+                className="font-medium text-[#D7E2EA] uppercase"
                 style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
               >
                 {project.name}
-              </span>
+              </h3>
             </div>
           </div>
-          <LiveProjectButton href={project.href} />
+          <LiveProjectButton href={project.href} name={project.name} />
         </div>
 
         {/* Image grid */}

@@ -4,12 +4,12 @@ const SERVICES = [
   {
     num: '01',
     name: 'Full-Stack Development',
-    desc: 'End-to-end web applications built with modern frameworks — from responsive Angular and React frontends to robust ASP.NET and Node.js backends with RESTful APIs.',
+    desc: 'End-to-end web applications built with modern frameworks — from responsive Angular and React frontends to robust ASP.NET and Node.js backends, including an e-commerce platform built on the Medusa framework.',
   },
   {
     num: '02',
     name: 'API Design & Architecture',
-    desc: 'Designing scalable, secure RESTful APIs with JWT authentication, rate limiting, and clean architecture patterns for reliable backend systems.',
+    desc: 'Designing scalable, secure RESTful APIs with JWT authentication, rate limiting, and clean architecture patterns, with a foundational understanding of microservice architecture.',
   },
   {
     num: '03',
@@ -19,19 +19,24 @@ const SERVICES = [
   {
     num: '04',
     name: 'Cloud & DevOps',
-    desc: 'Containerized deployments with Docker, CI/CD pipelines, and cloud hosting on AWS (Amplify, Elastic Beanstalk), Vercel, and Render for seamless delivery.',
+    desc: 'Containerized deployments with Docker and basic Kubernetes, CI/CD pipelines, Infrastructure as Code, a solid understanding of AWS, and hands-on experience deploying to PaaS platforms such as Vercel, DigitalOcean, and Railway.',
   },
   {
     num: '05',
     name: 'UI/UX Implementation',
     desc: 'Translating designs into pixel-perfect, animated interfaces with attention to typography, motion, accessibility, and responsive behavior across devices.',
   },
+  {
+    num: '06',
+    name: 'Client Collaboration',
+    desc: 'Experience working directly with customers in Europe — clarifying requirements, communicating progress across time zones, and delivering features that match business goals.',
+  },
 ];
 
 export default function ServicesSection() {
   return (
     <section
-      id="skills"
+      id="services"
       className="bg-white px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
       style={{ borderRadius: '40px 40px 0 0' }}
     >
@@ -52,6 +57,7 @@ export default function ServicesSection() {
               style={{ borderBottom: '1px solid rgba(12, 12, 12, 0.15)' }}
             >
               <span
+                aria-hidden="true"
                 className="font-black text-[#0C0C0C] flex-shrink-0 leading-none"
                 style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
               >

@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import useMediaQuery from '../hooks/useMediaQuery';
 
 interface MagnetProps {
   children: ReactNode;
@@ -20,9 +21,10 @@ export default function Magnet({
   const ref = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
   const [transform, setTransform] = useState('translate3d(0, 0, 0)');
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   const handleMouseMove = (e: MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || reduceMotion) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
