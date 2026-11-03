@@ -2,37 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from './FadeIn';
 import LiveProjectButton from './LiveProjectButton';
-
-interface ProjectData {
-  num: string;
-  category: string;
-  name: string;
-  href: string;
-  col1Img1: string;
-  col1Img2: string;
-  col2Img: string;
-}
-
-const PROJECTS: ProjectData[] = [
-  {
-    num: '01',
-    category: 'Personal',
-    name: 'Cat on a Desk',
-    href: 'https://catonthedesk.vercel.app',
-    col1Img1: '/img/catgame/home.webp',
-    col1Img2: '/img/catgame/mobileGame.webp',
-    col2Img: '/img/catgame/desktopGame.webp',
-  },
-  {
-    num: '02',
-    category: 'Personal',
-    name: 'FitTrack App',
-    href: 'https://fittrack.io.vn',
-    col1Img1: '/img/fittrack/dashboard.webp',
-    col1Img2: '/img/fittrack/weekplan.webp',
-    col2Img: '/img/fittrack/progress.webp',
-  },
-];
+import { PROJECTS, type ProjectData } from '../content';
 
 function ProjectCard({
   project,

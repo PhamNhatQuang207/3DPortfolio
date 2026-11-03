@@ -1,5 +1,7 @@
 import FadeIn from './FadeIn';
 import { attentionHandlers } from '../avatarAttention';
+import { CONTACT } from '../content';
+import Terminal from './Terminal';
 
 export default function ContactSection() {
   return (
@@ -28,7 +30,7 @@ export default function ContactSection() {
       <FadeIn delay={0.25} y={20}>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-8">
           <a
-            href="mailto:phamquang207207@gmail.com"
+            href={`mailto:${CONTACT.email}`}
             {...attentionHandlers}
             className="flex items-center gap-2 min-h-[44px] px-1 text-eggshell font-medium text-sm sm:text-base transition-opacity duration-200 hover:opacity-70"
           >
@@ -36,7 +38,7 @@ export default function ContactSection() {
             <span>Email</span>
           </a>
           <a
-            href="https://github.com/PhamNhatQuang207"
+            href={CONTACT.github}
             {...attentionHandlers}
             aria-label="GitHub (opens in a new tab)"
             target="_blank"
@@ -47,7 +49,7 @@ export default function ContactSection() {
             <span>GitHub</span>
           </a>
           <a
-            href="https://www.linkedin.com/in/pham-nhat-quang-58b04817a"
+            href={CONTACT.linkedin}
             {...attentionHandlers}
             aria-label="LinkedIn (opens in a new tab)"
             target="_blank"
@@ -60,8 +62,9 @@ export default function ContactSection() {
         </div>
       </FadeIn>
 
-      <footer className="mt-20 sm:mt-28 text-eggshell/60 text-xs sm:text-sm font-light text-center">
-        © {new Date().getFullYear()} Pham Nhat Quang. All rights reserved.
+      <footer className="mt-20 sm:mt-28 flex flex-col items-center gap-2 text-eggshell/60 text-xs sm:text-sm font-light text-center">
+        <p>© {new Date().getFullYear()} Pham Nhat Quang. All rights reserved.</p>
+        <Terminal />
       </footer>
     </section>
   );

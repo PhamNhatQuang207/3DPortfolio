@@ -3,6 +3,7 @@ import FadeIn from './FadeIn';
 import AnimatedText from './AnimatedText';
 import ContactButton from './ContactButton';
 import AboutDecor from './AboutDecor';
+import { ABOUT } from '../content';
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -30,7 +31,7 @@ export default function AboutSection() {
         {/* Size scales with viewport; width is in em so the line length stays ~60 chars at any size */}
         <div className="mt-10 sm:mt-14 md:mt-16" style={{ fontSize: 'clamp(1.125rem, 0.6rem + 1.25vw, 2.25rem)' }}>
           <AnimatedText
-            text="With a strong foundation in full-stack development, I focus on building reliable web applications with clean architecture. From crafting responsive frontends with Angular and React to designing robust backends with ASP.NET and Node.js, I enjoy turning complex requirements into elegant solutions. Let's build something incredible together!"
+            text={ABOUT}
             className="text-eggshell font-medium text-center leading-relaxed max-w-[30em] text-balance"
           />
         </div>

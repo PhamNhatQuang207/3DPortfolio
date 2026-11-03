@@ -1,31 +1,5 @@
 import FadeIn from './FadeIn';
-
-const SERVICES = [
-  {
-    name: 'Full-stack development',
-    desc: 'End-to-end web applications built with modern frameworks — from responsive Angular and React frontends to robust ASP.NET and Node.js backends, including an e-commerce platform built on the Medusa framework.',
-  },
-  {
-    name: 'API design & architecture',
-    desc: 'Designing scalable, secure RESTful APIs with JWT authentication, rate limiting, and clean architecture patterns, with a foundational understanding of microservice architecture.',
-  },
-  {
-    name: 'Database engineering',
-    desc: 'Schema design, query optimization, and data modeling across MSSQL, PostgreSQL, MongoDB, and MySQL — ensuring performance and data integrity at scale.',
-  },
-  {
-    name: 'Cloud & DevOps',
-    desc: 'Containerized deployments with Docker and basic Kubernetes, CI/CD pipelines, Infrastructure as Code, a solid understanding of AWS, and hands-on experience deploying to PaaS platforms such as Vercel, DigitalOcean, and Railway.',
-  },
-  {
-    name: 'UI/UX implementation',
-    desc: 'Translating designs into pixel-perfect, animated interfaces with attention to typography, motion, accessibility, and responsive behavior across devices.',
-  },
-  {
-    name: 'Client collaboration',
-    desc: 'Experience working directly with customers in Europe — clarifying requirements, communicating progress across time zones, and delivering features that match business goals.',
-  },
-];
+import { SERVICES } from '../content';
 
 export default function ServicesSection() {
   return (
